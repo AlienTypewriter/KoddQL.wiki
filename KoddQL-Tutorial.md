@@ -149,7 +149,39 @@ To join more then two tables, you need to join them consequently:
 
 # Updating data
 
+## By criteria
+
+|[field1, field2] |{value1, value2} | -> |table|[θ]|
+|---|---|---|---|---|
+
+## All records
+
+|[field1, field2] |{value1, value2} | -> |table|
+|---|---|---|---|
+
+# Creating data
+
+## Single row
+
+|table| AND |[field1, field2] |{value1, value2} | -> |table|
+|---|---|---|---|---|---|
+
+## Multiple rows
+
+|table| AND |[field1, field2] |{|{value1, value2}|{value1, value2}|}|->|table|
+|---|---|---|---|---|---|---|---|---|
+
 # Removing data
+
+## By criteria
+|table|[θ]| -> |DELETE|
+|---|---|---|---|
+
+## All data
+|table|[]| -> |DELETE|
+|---|---|---|---|
+
+> **Note:** Beware to not write **table -> DELETE**, as it removes the table itself. 
 
 # Editing table
 
