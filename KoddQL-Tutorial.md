@@ -22,7 +22,7 @@ All selection queries must end with **forwarding operator (->)** pointing to **R
 
 ## Plain selection
 
-To select all the data from the table, you need to just specify table's name and forward it to **RESULT**.
+To select all data from the table, you need to just specify table's name and forward it to **RESULT**.
 
 |table| -> |RESULT|
 |---|---|---|
