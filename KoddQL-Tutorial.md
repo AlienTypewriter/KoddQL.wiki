@@ -35,13 +35,13 @@ If you only need a part of table's columns, you can apply **projection**.<br/>
 
 ## Restriction
 To select data by criteria, you need to use **restriction**.<br/>
-Only those rows that match the condition will be returned.>br/>
-Condition can be convoluted by using logical operators between expressions.<br/>
+Only those rows that match the condition will be returned.<br/>
+> **Note**: You are not limited to only one expression, you can unite multiple by using logical operators between them. 
 
 |table|[field1 θ field2]| -> |RESULT|
 |---|---|---|---|
 
-List of operations:
+#### List of operations:
 * Comparisions
   * (>, <, ==, <>, >=, <=)
 * Arithmethic
@@ -53,33 +53,37 @@ List of operations:
 * Similarity
   * Like ("string" ~ "wildcard")
   * In range ("number" ~ "lower limit" & "higher limit")
-* Division
+* Relational division
   * ( : )
 
 ## Join
-To select data from multiple tables, you need to join them first. There are 4 types of joins:
+To select data from multiple tables, you need to join them first. There are 8 types of joins:
 
 ### Inner join
-|tableLeft|[L.field θ R.field]|tableRight| -> |RESULT|
+|tableLeft|<[L.field θ R.field]>|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Left inner join
-|tableLeft|<[L.field θ R.field]|tableRight| -> |RESULT|
-|---|---|---|---|---|
-
-### Right inner join
-|tableLeft|[L.field θ R.field]>|tableRight| -> |RESULT|
-|---|---|---|---|---|
-
-### Left outer join
 |tableLeft|>[L.field θ R.field]|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
-### Right outer join
+### Right inner join
 |tableLeft|[L.field θ R.field]<|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
+### Left outer join
+|tableLeft|[L.field θ R.field]>|tableRight| -> |RESULT|
+|---|---|---|---|---|
+
+### Right outer join
+|tableLeft|<[L.field θ R.field]|tableRight| -> |RESULT|
+|---|---|---|---|---|
+
 ### Full outer join
+|tableLeft|[L.field θ R.field]|tableRight| -> |RESULT|
+|---|---|---|---|---|
+
+### Exclusive outer join
 |tableLeft|>[L.field θ R.field]<|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
