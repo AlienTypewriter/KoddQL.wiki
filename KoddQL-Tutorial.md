@@ -1,3 +1,20 @@
+# Table of Contents  
+* [Selecting data](#selecting-data)  
+  * [Projection](#projection)  
+  * [Restriction](#restriction)  
+  * [Join](#join)  
+    * [Inner join](#inner-join)  
+    * [Left outer join](#left-outer-join)  
+    * [Right outer join](#right-outer-join)  
+    * [Full outer join](#full-outer-join)  
+* [Updating data](#updating-data)
+* [Removing data](#removing-data)
+* [Editing table](#editing-table)
+* [Editing database](#editing-database)
+* [General](#general)
+  * [Temporary variables](#temporary-variables)
+  * [Temporary renaming](#temporary-renaming)
+
 # Selecting data
 All selection queries must end with **forwarding operator (->)** pointing to **RESULT** constant.
 
@@ -65,11 +82,11 @@ To join more then two tables, you need to join them consequently:
 
 # Updating data
 
-# Remove data
+# Removing data
 
-# Edit table
+# Editing table
 
-# Edit database
+# Editing database
 
 # General
 
