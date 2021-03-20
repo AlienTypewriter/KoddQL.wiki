@@ -3,7 +3,9 @@
   * [Projection](#projection)  
   * [Restriction](#restriction)  
   * [Join](#join)  
-    * [Inner join](#inner-join)  
+    * [Inner join](#inner-join) 
+    * [Left inner join](#left-inner-join)  
+    * [Right inner join](#right-inner-join) 
     * [Left outer join](#left-outer-join)  
     * [Right outer join](#right-outer-join)  
     * [Full outer join](#full-outer-join)  
@@ -59,6 +61,14 @@ To select data from multiple tables, you need to join them first. There are 4 ty
 
 ### Inner join
 |tableLeft|[L.field θ R.field]|tableRight| -> |RESULT|
+|---|---|---|---|---|
+
+### Left inner join
+|tableLeft|<[L.field θ R.field]|tableRight| -> |RESULT|
+|---|---|---|---|---|
+
+### Right inner join
+|tableLeft|[L.field θ R.field]>|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Left outer join
