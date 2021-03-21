@@ -6,11 +6,8 @@
     * [Cartesian product](#cartesian-product)
     * [Natural join](#natural-join)
     * [Inner join](#inner-join) 
-    * [Left inner join](#left-inner-join)  
-    * [Right inner join](#right-inner-join) 
     * [Left outer join](#left-outer-join)  
-    * [Right outer join](#right-outer-join)  
-    * [Exclusive outer join](#exclusive-outer-join) 
+    * [Right outer join](#right-outer-join)
     * [Full outer join](#full-outer-join)  
     * [Equijoin](#equijoin)
     * [Tips on join](#tips-on-join)
@@ -78,43 +75,25 @@ Joins tables based on their column names.
 ### Inner join
 Joins tables and returns only those rows that match the condition.<br/>
 <img width="300" alt="portfolio_view" src="https://i.imgur.com/r0IK8Px.png"><br/>
-|tableLeft|<[L.field θ R.field]>|tableRight| -> |RESULT|
-|---|---|---|---|---|
-
-### Left inner join
-Joins tables and returns left table with rows from the right that **do not match** the condition.<br/>
-<img width="300" alt="portfolio_view" src="https://i.imgur.com/MsrSong.png"><br/>
-|tableLeft|>[L.field θ R.field]|tableRight| -> |RESULT|
-|---|---|---|---|---|
-
-### Right inner join
-Joins tables and returns right table with rows from the left that **do not match** the condition.<br/>
-<img width="300" alt="portfolio_view" src="https://i.imgur.com/H6A94O8.png"><br/>
-|tableLeft|[L.field θ R.field]<|tableRight| -> |RESULT|
+|tableLeft|[L.field θ R.field]|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Left outer join
 Joins tables and returns left table with rows from the right that **match** the condition.<br/>
 <img width="300" alt="portfolio_view" src="https://i.imgur.com/kHiYp6a.png"><br/>
-|tableLeft|[L.field θ R.field]>|tableRight| -> |RESULT|
+|tableLeft|>[L.field θ R.field]|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Right outer join
 Joins tables and returns right table with rows from the left that **match** the condition.<br/>
 <img width="300" alt="portfolio_view" src="https://i.imgur.com/GnLiTnb.png"><br/>
-|tableLeft|<[L.field θ R.field]|tableRight| -> |RESULT|
-|---|---|---|---|---|
-
-### Exclusive outer join
-Joins tables and returns rows that **do not match** the condition.<br/>
-<img width="300" alt="portfolio_view" src="https://i.imgur.com/aegO8f3.png"><br/>
-|tableLeft|>[L.field θ R.field]<|tableRight| -> |RESULT|
+|tableLeft|[L.field θ R.field]<|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Full outer join
 Joins tables and returns **all rows**. Values of the rows that do not match will be set to NULL.<br/>
 <img width="300" alt="portfolio_view" src="https://i.imgur.com/hK99fXR.png"><br/>
-|tableLeft|[L.field θ R.field]|tableRight| -> |RESULT|
+|tableLeft|>[L.field θ R.field]<|tableRight| -> |RESULT|
 |---|---|---|---|---|
 
 ### Equijoin
