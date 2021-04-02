@@ -13,8 +13,16 @@
     * [Tips on join](#tips-on-join)
 * [Updating data](#updating-data)
 * [Removing data](#removing-data)
-* [Editing table](#editing-table)
-* [Editing database](#editing-database)
+* [Table](#table)
+  * [Creating table](#creating-table)
+    * [From columns](#from-columns)
+    * [From existing table](#from-existing-table)
+  * [Editing table](#editing-table)
+    * [Adding column](#adding-column)
+    * [Editing column](#editing-column)
+    * [Removing column](#removing-column)
+  * [Removing table](#removing-table)
+* [Database](#database)
 * [General](#general)
   * [Temporary variables](#temporary-variables)
   * [Temporary renaming](#temporary-renaming)
@@ -171,9 +179,50 @@ To join more then two tables, you need to join them consequently:
 
 > **Note:** Beware to not write **table -> DELETE**, as it removes the table itself. 
 
-# Editing table
+# Table
+Tables consist of columns, which consist of name and a set of constraints.
+|<|*name*|,|(*constraint*,)|>|
+|---|---|---|---|---|
 
-# Editing database
+Table of constraints:
+|Type|Description|
+|---|---|
+|NOT NULL|Values of this column cannot be set to NULL.|
+|UNIQUE|Values of this column cannot repeat.|
+|PRIMARY KEY|Columns marked with this constraint are supposed to uniquely represent this table.|
+|FOREIGN KEY|This column is supposed to reference PRIMARY KEY from another table.|
+|DEFAULT("VALUE")|Value this column will have, if not assigned directly.|
+
+## Creating table
+### From columns
+|<|*name*|,|(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|
+
+|<|*name*|,|(*constraint*,)|>|UNION|<|*name*|,|(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+### From existing table
+|<|*name*|,|(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|
+
+## Editing table
+### Adding column
+|<|*name*|,|(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|
+
+### Editing column
+|<|*name*|,|(*constraint*,)|>| -> |table|[name]|
+|---|---|---|---|---|---|---|---|
+
+### Removing column
+|table|[name]| -> |REMOVE|
+|---|---|---|---|
+
+## Removing table
+
+> **Note:** Beware to not write **table -> DELETE**, as it removes the table itself. 
+
+# Database
 
 # General
 
