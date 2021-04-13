@@ -133,7 +133,7 @@ To join more then two tables, you need to join them consequently:
 
 ### Difference
 
-|tableLeft| COMPLEMENT |tableRight| -> |RESULT|
+|tableLeft| MINUS |tableRight| -> |RESULT|
 |:-:|:-:|:-:|:-:|:-:|
 |**tableLeft**| **\\** |**tableRight**| **->** |**RESULT**|
 
