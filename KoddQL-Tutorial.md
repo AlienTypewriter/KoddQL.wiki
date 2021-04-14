@@ -180,12 +180,21 @@ To join more then two tables, you need to join them consequently:
 > **Note:** Beware to not write **table -> DELETE**, as it removes the table itself. 
 
 # Table
-Tables consist of columns, which consist of name and a set of constraints.
-|<|*name*|,|(*constraint*,)|>|
-|---|---|---|---|---|
+From KoddQL's perspective, **tables** are a set of **column**s.
+Columns consist of *name*, *datatype* and several or none *constraints*.
+|Datatype|Description|
+|---|---|
+|BOOLEAN|Logical datatype with NULL value|
+|BYTE|1 byte signed number|
+|SHORT|2 byte signed number|
+|INTEGER|4 byte signed number|
+|LONG|8 byte signed number|
+|SINGLE|4 byte floating point number|
+|DOUBLE|8 byte floating point number|
+|CHAR(*letter size*)[*string length*]|String data|
+|BLOB(*letter size*)[*string length*]|Binary data|
 
-Table of constraints:
-|Type|Description|
+|Constraint|Description|
 |---|---|
 |NOT NULL|Values of this column cannot be set to NULL.|
 |UNIQUE|Values of this column cannot repeat.|
@@ -195,24 +204,24 @@ Table of constraints:
 
 ## Creating table
 ### From columns
-|<|*name*|,|(*constraint*,)|>| -> |table|
-|---|---|---|---|---|---|---|
+|<|*name*|\||*datatype*|\||(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|---|---|
 
-|<|*name*|,|(*constraint*,)|>|UNION|<|*name*|,|(*constraint*,)|>| -> |table|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|<|*name*|\||*datatype*|\||(*constraint*,)|>|UNION|<|*name*|\||*datatype*|\||(*constraint*,)|>| -> |table|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
 ### From existing table
-|<|*name*|,|(*constraint*,)|>| -> |table|
-|---|---|---|---|---|---|---|
+|<|*name*|\||*datatype*|\||(*constraint*,)|>|UNION|existingTable| -> |table|
+|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Editing table
 ### Adding column
-|<|*name*|,|(*constraint*,)|>| -> |table|
-|---|---|---|---|---|---|---|
+|<|*name*|\||*datatype*|\||(*constraint*,)|>|UNION|table| -> |table|
+|---|---|---|---|---|---|---|---|---|---|---|
 
 ### Editing column
-|<|*name*|,|(*constraint*,)|>| -> |table|[name]|
-|---|---|---|---|---|---|---|---|
+|<|*name*|\||*datatype*|\||(*constraint*,)|>| -> |table|[name]|
+|---|---|---|---|---|---|---|---|---|---|
 
 ### Removing column
 |table|[name]| -> |REMOVE|
